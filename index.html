@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4A90E2">
+</head>
+<body>
+
+    <div class="container">
+        <h1>PWA Counter</h1>
+        <div id="count-display">0</div>
+        <button id="increment-btn">Count Up</button>
+        <button id="reset-btn" class="secondary">Reset</button>
+    </div>
+
+    <script>
+        // 1. App Logic
+        let count = 0;
+        const display = document.getElementById('count-display');
+        
+        document.getElementById('increment-btn').addEventListener('click', () => {
+            count++;
+            display.innerText = count;
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            count = 0;
+            display.innerText = count;
+        });
+
+        // 2. Register Service Worker (Essential for PWA)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Registered!', reg))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>
